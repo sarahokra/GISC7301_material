@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tiefelsdorf">
+<meta name="dcterms.date" content="2026-03-02">
+
+<title>Week06: GPS Coordinate Retrieval – GISC7301 Material</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./icon埃拉.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-43081d808c96cc46af55a3a816ae9eed.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">GISC7301 Material</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./AG_w00_HamAppTheory.html">(一) GISC7310 Advanced GIS Data Analysis</a></li><li class="breadcrumb-item"><a href="./AG_w06_GPSCoordinateRetrieval.html">Wk06-GPS Coordinate Retrieval</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">(一) GISC7310 Advanced GIS Data Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w00_HamAppTheory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk00-Basic Math Review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w01_TheoryReverseBoxCox.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk01-Switching between Transformed and Untransformed Regression Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w01_HamChap01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk01-Hamilton Ch01: Univariate Variable Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w02_Chap02BivarReg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk02-Hamilton Ch02: Bivariate Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w03_HamChapt03A.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk03-Hamilton Chapter 3A: Multiple Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w04_HamChapt03B.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk04-Hamilton Chapter 3B: Multiple Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w05_MatrixAlgebra.qmdd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk05-Matrix Algebra and Eigensystems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w06_CoordinateTransformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk06-Geographic Coordinate Transformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w06_GPSCoordinateRetrieval.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Wk06-GPS Coordinate Retrieval</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w06_PrincipalComponentAnalysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk06-Geometric Interpretation of Principal Component Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w06_PrincipleComponentsOverview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk06-Appendix03: Principal Components Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w07_Chapter04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk07-Hamilton Chapter 4: Regression Diagnostics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w07_PoorManFourier.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk07-Poor Man’s Fourier Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w08_GLSHetero.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk08-GLS &amp; Heteroscedasticity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w08_MaximumLikelihoodAbbridged.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk08-Maximum Likelihood Principle (Abridged)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w09_SpatialAutocorrelation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk09-Residual Spatial Autocorrelation Test with Moran’s I</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w11_Chapter07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk11-Hamilton Chapter 7: Logistic Regression Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AG_w12_GLMwithExtension.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Wk12-Overview - The Generalized Linear Model</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">To be continued...</span></span>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#global-positioning-systems" id="toc-global-positioning-systems" class="nav-link active" data-scroll-target="#global-positioning-systems"><span class="header-section-number">1</span> Global Positioning Systems</a>
+  <ul class="collapse">
+  <li><a href="#the-positioning-problem" id="toc-the-positioning-problem" class="nav-link" data-scroll-target="#the-positioning-problem"><span class="header-section-number">1.1</span> 1 The Positioning Problem</a></li>
+  <li><a href="#a-least-squares-solution" id="toc-a-least-squares-solution" class="nav-link" data-scroll-target="#a-least-squares-solution"><span class="header-section-number">1.2</span> 2 A Least-Squares Solution</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography"><span class="header-section-number">1.3</span> 3 Bibliography</a></li>
+  <li><a href="#your-assignment" id="toc-your-assignment" class="nav-link" data-scroll-target="#your-assignment"><span class="header-section-number">1.4</span> 4 Your Assignment</a></li>
+  <li><a href="#sample-data" id="toc-sample-data" class="nav-link" data-scroll-target="#sample-data"><span class="header-section-number">1.5</span> 5 Sample Data</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./AG_w00_HamAppTheory.html">(一) GISC7310 Advanced GIS Data Analysis</a></li><li class="breadcrumb-item"><a href="./AG_w06_GPSCoordinateRetrieval.html">Wk06-GPS Coordinate Retrieval</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Week06: GPS Coordinate Retrieval</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Tiefelsdorf </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">March 2, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="global-positioning-systems" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Global Positioning Systems</h1>
+<section id="the-positioning-problem" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="the-positioning-problem"><span class="header-section-number">1.1</span> 1 The Positioning Problem</h2>
+<p>A Global Positioning System (GPS) is a device that uses satellite readings to determine a receiver’s geocentric coordinates <span class="math inline">\((x, y, z)\)</span>; that is, the coordinates relative to the center of the earth <span class="math inline">\((0, 0, 0)\)</span>. These measurements are accurate to at least 80 meters, usually better.</p>
+<p>A GPS device will read information from a number of satellites, at least four satellites are necessary as we shall see. The <span class="math inline">\(i\)</span>th satellite will send out four pieces of information: its geocentric coordinates <span class="math inline">\((x_i, y_i, z_i)\)</span> and the time <span class="math inline">\(t_i\)</span> of transmission. The distances <span class="math inline">\(x_i, y_i, z_i\)</span> are measured in meters <span class="math inline">\(m\)</span> from the center of the earth, and the time <span class="math inline">\(t_i\)</span> is measured in nanoseconds <span class="math inline">\(nsec\)</span>. In GPS, time <span class="math inline">\(t_i\)</span> is the fourth dimension. Furthermore, these values are highly accurate. The receiver gets this information at a time <span class="math inline">\(T_i\)</span>, measured on the receiver’s clock. The distance between the receiver and the satellite can then be computed by</p>
+<p><span class="math display">\[\rho_i = c(T_i - t_i) \text{ meters}, \text{ where } c \text{ is the speed of light in } m/nsec.\]</span></p>
+<p>We will keep track of the information that we get from satellite <span class="math inline">\(i\)</span> in a single vector</p>
+<p><span class="math display">\[\vec{s}_i = \begin{pmatrix} x_i \\ y_i \\ z_i \\ \rho_i \end{pmatrix} \quad \text{(data we get from satellite } i\text{)}.\]</span></p>
+<p>Finding the geocentric position of the receiver is a fundamental problem in GPS. Part of the problem comes from the fact that receiver clocks are inexpensive and not perfectly in sync with the satellite clock. This can cause a major error when multiplied by the speed of light in the calculation <span class="math inline">\(\rho_i = c(T_i - t_i)\)</span>. Since there are <span class="math inline">\(10^9\)</span> nanoseconds (<span class="math inline">\(nsec\)</span>) per second, the speed of light is approximately</p>
+<p><span class="math display">\[\begin{aligned} c &amp;= 299792458 \text{ m/s} \\ &amp;= 0.299792458 \text{ m/nsec}. \end{aligned}\]</span></p>
+<p>Thus, each nanosecond error in <span class="math inline">\(T_i\)</span> makes <span class="math inline">\(\rho_i\)</span> deviate from the true range by <span class="math inline">\(.29\)</span> meters. For this reason, <span class="math inline">\(\rho_i\)</span> is called a <em>pseudorange</em>. There are other factors, such as atmospheric variations in the speed of radio messages, that complicate these calculations but we will not address them here.</p>
+<p>Fortunately, the clocks on all of the satellites are in sync with each other, so the receiver’s clock will be out of sync with each satellite by the same amount. We let <span class="math inline">\(\Delta t\)</span> denote the error in the receiver clock. Then the error in the pseudorange is <span class="math inline">\(b = c \, \Delta t\)</span> <span class="math inline">\(m\)</span>, and each satelite’s pseudorange <span class="math inline">\(\rho_i\)</span> is off by the same distance <span class="math inline">\(b\)</span>. If <span class="math inline">\((x, y, z)\)</span> is the actual position of the receiver, then we put the unknown receiver quantities together in a vector</p>
+<p><span class="math display">\[\vec{u} = \begin{pmatrix} x \\ y \\ z \\ b \end{pmatrix} \quad \text{(unknown data about the receiver)}.\]</span></p>
+<p>Our variables are related by fact that the actual distance between the satellite and the receiver plus the error equals the pseudorange. Thus, for each <span class="math inline">\(i\)</span>,</p>
+<p><span class="math display">\[\sqrt{(x_i - x)^2 + (y_i - y)^2 + (z_i - z)^2} + b = \rho_i. \tag{1}\]</span></p>
+<p>If we bring <span class="math inline">\(b\)</span> to the other side and square both sides, we get</p>
+<p><span class="math display">\[(x_i - x)^2 + (y_i - y)^2 + (z_i - z)^2 = (\rho_i - b)^2. \tag{2}\]</span></p>
+<p>We’d like to solve this equation for the four unknowns <span class="math inline">\(x, y, z, b\)</span>. If there are four satellites, then there will be four equations and four unknowns, and we should be able to find these values. However, this equation is nonlinear. It is possible to solve these using methods from calculus. In particular, Newton’s method can iteratively approximate a solution.</p>
+</section>
+<section id="a-least-squares-solution" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="a-least-squares-solution"><span class="header-section-number">1.2</span> 2 A Least-Squares Solution</h2>
+<p>We want to turn it into a linear algebra problem. Here is a clever method due to Bancroft [1] that does some algbraic manipulations to reduce the equations to a least-squares problem. Multiplying things out in equation (2), we get</p>
+<p><span class="math display">\[x_i^2 - 2x_i x + x^2 + y_i^2 - 2y_i y + y^2 + z_i^2 - 2z_i z + z^2 = \rho_i^2 - 2\rho_i b + b^2. \tag{3}\]</span></p>
+<p>Now rearrange terms to get</p>
+<p><span class="math display">\[(x_i^2 + y_i^2 + z_i^2 - \rho_i^2) - 2(x_i x + y_i y + z_i z - \rho_i b) + (x^2 + y^2 + z^2 - b^2) = 0. \tag{4}\]</span></p>
+<p>Motivated by the form of the values within the parentheses, we define a modified dot product, called a <em>Lorentz inner product</em>,</p>
+<p><span class="math display">\[\langle \vec{u}, \vec{v} \rangle = u_1 v_1 + u_2 v_2 + u_3 v_3 - u_4 v_4.\]</span></p>
+<p>Then our equation becomes</p>
+<p><span class="math display">\[\langle \vec{s}_i, \vec{s}_i \rangle - 2\langle \vec{s}_i, \vec{u} \rangle + \langle \vec{u}, \vec{u} \rangle = 0, \tag{5}\]</span></p>
+<p>or equivalently</p>
+<p><span class="math display">\[\frac{1}{2}\langle \vec{s}_i, \vec{s}_i \rangle - \langle \vec{s}_i, \vec{u} \rangle + \frac{1}{2}\langle \vec{u}, \vec{u} \rangle = 0, \tag{6}\]</span></p>
+<p>and this holds for each of the satellites.</p>
+<p>In order to simultaneously analyze the equations for each satellite we organize our data as follows</p>
+<p><span class="math display">\[B = \begin{pmatrix} x_1 &amp; y_1 &amp; z_1 &amp; -\rho_1 \\ x_2 &amp; y_2 &amp; z_2 &amp; -\rho_2 \\ x_3 &amp; y_3 &amp; z_3 &amp; -\rho_3 \\ x_4 &amp; y_4 &amp; z_4 &amp; -\rho_4 \\ \vdots &amp; \vdots &amp; \vdots &amp; \vdots \end{pmatrix}, \quad \vec{a} = \frac{1}{2} \begin{pmatrix} \langle \vec{s}_1, \vec{s}_1 \rangle \\ \langle \vec{s}_2, \vec{s}_2 \rangle \\ \langle \vec{s}_3, \vec{s}_3 \rangle \\ \langle \vec{s}_4, \vec{s}_4 \rangle \\ \vdots \end{pmatrix}, \quad \vec{e} = \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \\ \vdots \end{pmatrix}, \quad \text{and} \quad \Lambda = \frac{1}{2}\langle \vec{u}, \vec{u} \rangle. \tag{$*$}\]</span></p>
+<p>If we have <span class="math inline">\(n\)</span> satellites, then <span class="math inline">\(B\)</span> is an <span class="math inline">\(n \times 4\)</span> matrix, <span class="math inline">\(\vec{a}\)</span> and <span class="math inline">\(\vec{e}\)</span> are <span class="math inline">\(n \times 1\)</span> vectors, and <span class="math inline">\(\Lambda\)</span> is a scalar. We now can simultaneously write our <span class="math inline">\(n\)</span> equations from (6) as</p>
+<p><span class="math display">\[\vec{a} - B\vec{u} + \Lambda \vec{e} = 0\]</span></p>
+<p>or</p>
+<p><span class="math display">\[B\vec{u} = (\vec{a} + \Lambda \vec{e})\]</span></p>
+<p>If we have more than 4 satellites, then a least-squares solution, solves the normal equation,</p>
+<p><span class="math display">\[B^T B\vec{u} = B^T(\vec{a} + \Lambda \vec{e}).\]</span></p>
+<p>Such a solution is of the form</p>
+<p><span class="math display">\[\vec{u}^* = B^+(\vec{a} + \Lambda \vec{e}), \quad \text{where} \quad B^+ = (B^T B)^{-1} B^T. \tag{7}\]</span></p>
+<p>However, our solution <span class="math inline">\(\vec{u}^*\)</span> involves <span class="math inline">\(\Lambda\)</span> which involves our unknown <span class="math inline">\(\vec{u}\)</span>. This is a problem that we cleverly work around with some algebraic manipulations. Substituting <span class="math inline">\(\vec{u}^*\)</span> into the definition <span class="math inline">\((*)\)</span> of the scalar <span class="math inline">\(\Lambda\)</span> and using the linearity of the Lorentz innerproduct gives</p>
+<p><span class="math display">\[\Lambda = \frac{1}{2} \langle B^+(\vec{a} + \Lambda \vec{e}), B^+(\vec{a} + \Lambda \vec{e}) \rangle = \frac{1}{2} \langle B^+ \vec{a}, B^+ \vec{a} \rangle + \Lambda \langle B^+ \vec{a}, B^+ \vec{e} \rangle + \frac{1}{2}\Lambda^2 \langle B^+ \vec{e}, B^+ \vec{e} \rangle\]</span></p>
+<p>which can be rewritten as</p>
+<p><span class="math display">\[\Lambda^2 \langle B^+ \vec{e}, B^+ \vec{e} \rangle + 2\Lambda (\langle B^+ \vec{a}, B^+ \vec{e} \rangle - 1) + \langle B^+ \vec{a}, B^+ \vec{a} \rangle = 0. \tag{Q}\]</span></p>
+<p>This is a quadratic equation in <span class="math inline">\(\Lambda\)</span> with coefficients <span class="math inline">\(\langle B^+ \vec{e}, B^+ \vec{e} \rangle\)</span>, <span class="math inline">\(2(\langle B^+ \vec{a}, B^+ \vec{e} \rangle - 1)\)</span>, and <span class="math inline">\(\langle B^+ \vec{a}, B^+ \vec{a} \rangle\)</span>. All three of these values can be computed (they do not involve any of our unknowns), so we can solve for two possible values of <span class="math inline">\(\Lambda\)</span> using the quadratic equation (yes, the one from high school). If we get the two solutions to this equation <span class="math inline">\(\Lambda_1\)</span> and <span class="math inline">\(\Lambda_2\)</span>, then we can solve for two possible solutions <span class="math inline">\(\vec{u}_1^*\)</span> and <span class="math inline">\(\vec{u}_2^*\)</span> in equation (7). One of these solutions will make sense, it will be on the surface of earth (which has a radius of approximately 6378 km), and one will not.</p>
+<p>To summarize, here is the Bancroft Algorithm for finding <span class="math inline">\(\vec{u}^*\)</span>:</p>
+<ol type="1">
+<li><p>Organize your data into <span class="math inline">\(B\)</span>, <span class="math inline">\(\vec{a}\)</span>, and <span class="math inline">\(\vec{e}\)</span>.</p></li>
+<li><p>Solve the quadratic equation (Q) for <span class="math inline">\(\Lambda_1\)</span> and <span class="math inline">\(\Lambda_2\)</span>.</p></li>
+<li><p>Solve for the least-squares solutions <span class="math inline">\(\vec{u}_1^*\)</span> and <span class="math inline">\(\vec{u}_2^*\)</span>, and pick the one that makes sense.</p></li>
+</ol>
+</section>
+<section id="bibliography" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="bibliography"><span class="header-section-number">1.3</span> 3 Bibliography</h2>
+<p>[1] Bancroft, S. <em>An algebraic solution of the GPS equations</em>, IEEE Transactions on Aerospace and Electronic Systems <strong>21</strong> (1985) 56–59.</p>
+<p>[2] Strang, G. and Borre, K., <em>Linear Algebra, Geodesy, and GPS</em>, Wellesley-Cambridge, Wellesley, MA 1997.</p>
+</section>
+<section id="your-assignment" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="your-assignment"><span class="header-section-number">1.4</span> 4 Your Assignment</h2>
+<p>Your assignment is to demonstrate the Bancroft Algorithm in a Mathematica Notebook. Your solution should come with documentation that explains both how to use the computer code and how it works. It also should explain what we mean by a “least-squares” solution. Assume that your audience knows the language of matrices and vectors but does not know about least-squares solutions. You will be evaluated both on your ability to implement the algebra and on your writing.</p>
+<p><strong>DUE:</strong> Friday, November 8, by 3:30 p.m.</p>
+<p><strong>GROUPS:</strong></p>
+<ol type="1">
+<li>Jacob Luby, Marc de Kruijf, Adugna Tolosa</li>
+<li>Arjun Bhattacherjee, Martin Lacayo-Emery, Michael Decker</li>
+<li>Paulo Casaes, Devin Reyes, Camilo Paris</li>
+<li>Jemimah Hendry, Duoduo Cai, Daniel Sword</li>
+<li>Bibek Pandey, Mariya Sadakova, Artemis Hadjivarnava</li>
+<li>John Michet, Heather Lendway, Swapnil Prabha</li>
+<li>Vincent Sseremba, Jan Humaj, Tak Iwanaga</li>
+<li>Karla Hillstrom, Huseyin Ozhan, Larry Lo</li>
+</ol>
+</section>
+<section id="sample-data" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sample-data"><span class="header-section-number">1.5</span> 5 Sample Data</h2>
+<p>Here is some actual satellite data to from 6 satellites for you to use. Geocentric coordinates are given in meters and time is given in nanoseconds.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(i\)</span> (Satellite number)</th>
+<th style="text-align: right;"><span class="math inline">\(x_k\)</span> (meters)</th>
+<th style="text-align: right;"><span class="math inline">\(y_k\)</span> (meters)</th>
+<th style="text-align: right;"><span class="math inline">\(z_k\)</span> (meters)</th>
+<th style="text-align: right;"><span class="math inline">\(T_i - t_i\)</span> (nanoseconds)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">14177553.47</td>
+<td style="text-align: right;">$-$18814768.09</td>
+<td style="text-align: right;">12243866.38</td>
+<td style="text-align: right;">70446329.64</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">15097199.81</td>
+<td style="text-align: right;">$-$4636088.67</td>
+<td style="text-align: right;">21326706.55</td>
+<td style="text-align: right;">75142197.81</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">23460342.33</td>
+<td style="text-align: right;">$-$9433518.58</td>
+<td style="text-align: right;">8174941.25</td>
+<td style="text-align: right;">78968497.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">$-$8206488.95</td>
+<td style="text-align: right;">$-$18217989.14</td>
+<td style="text-align: right;">17605231.99</td>
+<td style="text-align: right;">69887173.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">1399988.07</td>
+<td style="text-align: right;">$-$17563734.90</td>
+<td style="text-align: right;">19705591.18</td>
+<td style="text-align: right;">67231182.38</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">6995655.48</td>
+<td style="text-align: right;">$-$23537808.26</td>
+<td style="text-align: right;">$-$9927906.48</td>
+<td style="text-align: right;">80796265.09</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Speed of light:</strong></p>
+<p><span class="math display">\[\begin{aligned} c &amp;= 299792458 \text{ m/s} \\ &amp;= 0.299792458 \text{ m/nsec}. \end{aligned}\]</span></p>
+<p><strong>Radius of the earth:</strong></p>
+<p><span class="math display">\[\begin{aligned} r &amp;= 6378 \text{ km} \\ &amp;= 6378000 \text{ m} \end{aligned}\]</span></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
